@@ -1,17 +1,21 @@
-import os
-from pathlib import Path
-
-LINE = "At midnight, the fridge door opens and the leftovers immediately pretend to be meal prep."
+LINE = "At midnight, the cold butter watches me eat shredded cheese like popcorn."
 
 
-def main() -> None:
-    if not (1 <= len(LINE) <= 280):
-        raise ValueError(f"Line length must be 1..280 characters, got {len(LINE)}")
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
-    entry_path.write_text(LINE, encoding="utf-8")
+def validate_line(line: str) -> str:
+    """Ensure the one-liner is single-line and within 12-14 words."""
+    cleaned = line.strip()
+    if not cleaned or "\n" in cleaned:
+        raise ValueError("Line must be a single non-empty line.")
+    word_count = len(cleaned.split())
+    if not 12 <= word_count <= 14:
+        raise ValueError(f"Expected 12-14 words, got {word_count}.")
+    return cleaned
+
+
+def main() -> int:
+    print(validate_line(LINE))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
