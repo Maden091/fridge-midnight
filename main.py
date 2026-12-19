@@ -1,21 +1,22 @@
+import os
+from pathlib import Path
+
 LINE = "At midnight, the cold butter watches me eat shredded cheese like popcorn."
 
 
-def validate_line(line: str) -> str:
-    """Ensure the one-liner is single-line and within 12-14 words."""
-    cleaned = line.strip()
-    if not cleaned or "\n" in cleaned:
-        raise ValueError("Line must be a single non-empty line.")
-    word_count = len(cleaned.split())
-    if not 12 <= word_count <= 14:
-        raise ValueError(f"Expected 12-14 words, got {word_count}.")
-    return cleaned
+def main() -> None:
+    if not LINE.strip() or len(LINE.splitlines()) != 1 or "\n" in LINE or "\r" in LINE:
+        raise ValueError("LINE must be a single non-empty line.")
 
+    raw_output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "").strip()
+    output_dir = Path(raw_output_dir or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    with entry_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
 
-def main() -> int:
-    print(validate_line(LINE))
-    return 0
+    print(LINE)
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
